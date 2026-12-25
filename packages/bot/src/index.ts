@@ -125,7 +125,7 @@ async function start(): Promise<void> {
     });
   }
 
-  await client.login(environment.DISCORD_TOKEN);
+  await client.login(environment.DISCORD_BOT_TOKEN);
 }
 
 start().catch((error: unknown) => endLater('bot.start_failed', error));

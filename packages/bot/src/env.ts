@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const environmentSchema = z.object({
-  DISCORD_TOKEN: z.string().trim().min(50),
+  DISCORD_BOT_TOKEN: z.string().trim().min(50),
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
   SITE_URL: z.url({ protocol: /^https?$/ }),
   HEALTH_PORT: z.coerce.number().int().min(1).max(65_535).default(3001),
