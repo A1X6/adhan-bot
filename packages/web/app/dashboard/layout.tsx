@@ -1,4 +1,4 @@
-import { auth, signOut } from '@/lib/auth'
+import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { avatarAddress } from '@/lib/avatar'
@@ -73,13 +73,7 @@ export default async function DashboardLayout({
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
-              <form
-                action={async () => {
-                  'use server'
-                  await signOut({ redirectTo: '/' })
-                }}
-                className="w-full"
-              >
+              <form action="/signout" method="post" className="w-full">
                 <button type="submit" className="flex w-full items-center cursor-pointer">
                   <LogOut className="h-4 w-4 mr-2" />
                   Sign Out

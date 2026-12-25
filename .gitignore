@@ -15,3 +15,4 @@ packages/web/next-env.d.ts
 
 # Made by packages/bot/scripts/prepare-audio.mjs
 packages/bot/audio/
+packages/bot/dist/
