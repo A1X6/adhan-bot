@@ -1,10 +1,10 @@
 import NextAuth from 'next-auth'
 import type { DefaultSession } from 'next-auth'
-import Discord from 'next-auth/providers/discord'
 import { z } from 'zod'
 import { users } from '@adhan/db/schema'
 import { database } from './database'
 import { managedServerIds } from './discord'
+import { discordSignIn } from './discord-sign-in'
 
 declare module 'next-auth' {
   interface Session {
@@ -22,8 +22,7 @@ const personSchema = z.object({
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true, // the site runs behind a proxy, and AUTH_URL names its address
   session: { strategy: 'jwt', maxAge: SESSION_SECONDS },
-  // "guilds" lists the person's servers. The email address is never asked for.
-  providers: [Discord({ authorization: { params: { scope: 'identify guilds' } } })],
+  providers: [discordSignIn()],
   callbacks: {
     async jwt({ token, account, profile }) {
       if (!account?.access_token) return token

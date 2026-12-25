@@ -5,7 +5,9 @@ import { DemoPreview } from '@/components/landing/DemoPreview'
 import { InviteCTA } from '@/components/landing/InviteCTA'
 import { Footer } from '@/components/Footer'
 
-/** The same for everyone, so a CDN can keep it. */
+/** The same for everyone, so a CDN can keep it for this many seconds. */
+export const revalidate = 300
+
 export default function LandingPage() {
   return (
     <div className="min-h-screen flex flex-col">

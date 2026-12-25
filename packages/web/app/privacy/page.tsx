@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   description: 'What Adhan Bot stores, why, and how to have it deleted.',
 }
 
+/** The same for everyone, so a CDN can keep it for this many seconds. */
+export const revalidate = 300
+
 const sections = [
   {
     title: 'What is stored about a server',
