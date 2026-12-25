@@ -1,0 +1,32 @@
+{
+  "name": "@adhan/bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Discord bot that plays the Adhan in voice channels at prayer times",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "build": "node scripts/build.mjs",
+    "audio": "node scripts/prepare-audio.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@adhan/db": "*",
+    "@adhan/shared": "*",
+    "@discordjs/voice": "^0.19.2",
+    "discord.js": "^14.29.0",
+    "drizzle-orm": "^0.45.4",
+    "postgres": "^3.4.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "esbuild": "^0.28.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "type": "module"
+}

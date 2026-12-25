@@ -1,0 +1,24 @@
+{
+  "name": "@adhan/shared",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    ".": "./constants.ts",
+    "./settings": "./settings.ts",
+    "./prayer-times": "./prayer-times.ts",
+    "./log": "./log.ts"
+  },
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"tests/**/*.test.ts\""
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

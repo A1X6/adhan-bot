@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1774361153223,
+      "tag": "0000_colossal_hellfire_club",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798214188432,
+      "tag": "0001_kept_times_presence_no_emails",
+      "breakpoints": true
+    }
+  ]
+}

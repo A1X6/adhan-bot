@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: oklch(0.13 0.005 260);
+  --color-foreground: oklch(0.985 0 0);
+  --color-card: oklch(0.17 0.005 260);
+  --color-card-foreground: oklch(0.985 0 0);
+  --color-popover: oklch(0.17 0.005 260);
+  --color-popover-foreground: oklch(0.985 0 0);
+  --color-primary: oklch(0.696 0.17 162.48);
+  --color-primary-foreground: oklch(0.145 0 0);
+  --color-secondary: oklch(0.21 0.005 260);
+  --color-secondary-foreground: oklch(0.985 0 0);
+  --color-muted: oklch(0.21 0.005 260);
+  --color-muted-foreground: oklch(0.556 0 0);
+  --color-accent: oklch(0.21 0.005 260);
+  --color-accent-foreground: oklch(0.985 0 0);
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --color-destructive-foreground: oklch(0.985 0 0);
+  --color-border: oklch(0.25 0.005 260);
+  --color-input: oklch(0.25 0.005 260);
+  --color-ring: oklch(0.696 0.17 162.48);
+  --color-chart-1: oklch(0.696 0.17 162.48);
+  --color-chart-2: oklch(0.769 0.188 70.08);
+  --color-chart-3: oklch(0.398 0.07 227.39);
+  --color-chart-4: oklch(0.828 0.189 84.429);
+  --color-chart-5: oklch(0.769 0.188 70.08);
+  --color-sidebar: oklch(0.13 0.005 260);
+  --color-sidebar-foreground: oklch(0.985 0 0);
+  --color-sidebar-primary: oklch(0.696 0.17 162.48);
+  --color-sidebar-primary-foreground: oklch(0.985 0 0);
+  --color-sidebar-accent: oklch(0.21 0.005 260);
+  --color-sidebar-accent-foreground: oklch(0.985 0 0);
+  --color-sidebar-border: oklch(0.25 0.005 260);
+  --color-sidebar-ring: oklch(0.696 0.17 162.48);
+  --radius: 0.625rem;
+
+  --color-emerald-400: oklch(0.765 0.177 163.22);
+  --color-emerald-500: oklch(0.696 0.17 162.48);
+  --color-emerald-600: oklch(0.596 0.145 163.22);
+  --color-emerald-900: oklch(0.3 0.08 163.22);
+  --color-amber-400: oklch(0.828 0.189 84.429);
+  --color-amber-500: oklch(0.769 0.188 70.08);
+  --color-gold: oklch(0.75 0.12 85);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Islamic geometric pattern overlay */
+.islamic-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23ffffff' stroke-opacity='0.03' stroke-width='0.5'/%3E%3Cpath d='M30 10L50 30L30 50L10 30Z' fill='none' stroke='%23ffffff' stroke-opacity='0.02' stroke-width='0.5'/%3E%3C/svg%3E");
+}
+
+/* Mosque silhouette for hero decoration */
+.mosque-silhouette {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 200' fill='%2310b981' opacity='0.04'%3E%3Cpath d='M0 200V180h50v20H0zm60-40h30v40H60v-40zm40 10h20v30h-20v-30zm30-30c0-20 15-40 30-40s30 20 30 40v60h-60v-60zm70 0h20v60h-20v-60zm30-20c0-30 20-55 40-55s40 25 40 55v80h-80v-80zm90 20h20v60h-20v-60zm30 0c0-20 15-40 30-40s30 20 30 40v60h-60v-60zm70-50l20-30 20 30v110h-40V90zm50 50h20v60h-20v-60zm30-20c0-20 15-40 30-40s30 20 30 40v80h-60v-80zm70 20h20v60h-20v-60zm30 10h30v50h-30v-50zm40-10h50v60h-50v-60z'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom;
+  background-size: 800px 200px;
+}
+
+/* Glow effects */
+.glow-emerald {
+  box-shadow: 0 0 60px 20px oklch(0.696 0.17 162.48 / 0.08);
+}
+
+.glow-gold {
+  box-shadow: 0 0 40px 10px oklch(0.75 0.12 85 / 0.06);
+}
+
+/* Tabular numbers for prayer times */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth gradient text */
+.text-gradient {
+  background: linear-gradient(135deg, oklch(0.765 0.177 163.22), oklch(0.696 0.17 162.48));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, oklch(0.85 0.15 85), oklch(0.75 0.12 85));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

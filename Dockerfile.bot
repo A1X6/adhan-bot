@@ -1,0 +1,37 @@
+# syntax=docker/dockerfile:1.10
+# The Discord bot. It applies missing database migrations when it starts, and must never run twice for long.
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS base
+ENV NPM_CONFIG_UPDATE_NOTIFIER=false NPM_CONFIG_FUND=false NPM_CONFIG_AUDIT=false
+WORKDIR /repo
+COPY package.json package-lock.json ./
+COPY packages/bot/package.json packages/bot/
+COPY packages/db/package.json packages/db/
+COPY packages/shared/package.json packages/shared/
+COPY packages/web/package.json packages/web/
+
+FROM base AS build
+RUN npm ci --workspace=@adhan/bot --include-workspace-root=false
+COPY packages/bot packages/bot
+COPY packages/db packages/db
+COPY packages/shared packages/shared
+RUN npm run build --workspace=@adhan/bot
+
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS audio
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
+WORKDIR /bot
+COPY packages/bot/scripts/prepare-audio.mjs scripts/
+RUN node scripts/prepare-audio.mjs
+
+FROM base AS libraries
+RUN npm ci --workspace=@adhan/bot --include-workspace-root=false --omit=dev && rm -rf node_modules/@adhan
+
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+ENV NODE_ENV=production ADHAN_ROOT=/app MIGRATIONS_FOLDER=/app/drizzle
+WORKDIR /app
+RUN groupadd --gid 10001 bot && useradd --uid 10001 --gid bot --no-create-home --shell /usr/sbin/nologin bot
+COPY --from=libraries /repo/node_modules ./node_modules
+COPY --from=build /repo/packages/bot/dist ./dist
+COPY --from=audio /bot/audio ./audio
+COPY packages/db/drizzle ./drizzle
+USER bot
+CMD ["node", "dist/index.mjs"]

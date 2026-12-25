@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env*.local
+data/guilds.json
+.next/
+.vercel/
+packages/bot/audio/*.mp3
+packages/web/next-env.d.ts
+*.tsbuildinfo
+
+# Tools on the developer PC
+.claude/
+.cursor/
+.vscode/
+
+# Made by packages/bot/scripts/prepare-audio.mjs
+packages/bot/audio/

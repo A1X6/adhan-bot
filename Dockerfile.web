@@ -1,0 +1,27 @@
+# syntax=docker/dockerfile:1.10
+# The website and dashboard. SITE_URL is its public address, for its own links and the sitemap.
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS build
+ARG SITE_URL
+ENV NEXT_TELEMETRY_DISABLED=1 SITE_URL=$SITE_URL NPM_CONFIG_UPDATE_NOTIFIER=false NPM_CONFIG_FUND=false NPM_CONFIG_AUDIT=false
+WORKDIR /repo
+COPY package.json package-lock.json ./
+COPY packages/bot/package.json packages/bot/
+COPY packages/db/package.json packages/db/
+COPY packages/shared/package.json packages/shared/
+COPY packages/web/package.json packages/web/
+RUN if [ -z "$SITE_URL" ]; then echo "Set the build argument SITE_URL"; exit 1; fi; npm ci --workspace=@adhan/web --include-workspace-root=false
+COPY packages/db packages/db
+COPY packages/shared packages/shared
+COPY packages/web packages/web
+RUN npm run build --workspace=@adhan/web
+
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000 OTEL_SERVICE_NAME=adhan-web
+WORKDIR /app
+RUN groupadd --gid 10001 web && useradd --uid 10001 --gid web --no-create-home --shell /usr/sbin/nologin web
+COPY --from=build --chown=web:web /repo/packages/web/.next/standalone ./
+COPY --from=build --chown=web:web /repo/packages/web/.next/static ./packages/web/.next/static
+COPY --from=build --chown=web:web /repo/packages/web/public ./packages/web/public
+USER web
+EXPOSE 3000
+CMD ["node", "packages/web/server.js"]

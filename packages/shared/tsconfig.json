@@ -1,0 +1,5 @@
+{
+  "extends": "../db/tsconfig.json",
+  "compilerOptions": { "allowImportingTsExtensions": true, "noEmit": true, "declaration": false, "types": ["node"] },
+  "include": ["*.ts", "tests/**/*.ts"]
+}
