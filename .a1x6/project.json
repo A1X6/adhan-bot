@@ -1,0 +1,82 @@
+{
+  "$schema": "https://www.a1x6.dev/schemas/a1x6-project.json",
+  "slug": "adhan-discord-bot",
+  "title": "Adhan Bot",
+  "description": "A Discord bot that plays the Adhan in voice channels at each prayer time and posts a Quran reading, with a web dashboard to set it up. Times follow the server's own city, every prayer can have its own reciter, and members can get private reminders. Built to stay on time: prayer times are kept days ahead, each message is recorded before it is sent so nothing goes out twice, and one audio stream feeds many servers at once. A TypeScript monorepo with discord.js, Next.js and Postgres.",
+  "category": "Bot",
+  "featured": true,
+  "order": 19,
+  "liveUrl": "https://adhan.a1x6.dev",
+  "livePreview": false,
+  "skills": [
+    {
+      "name": "TypeScript",
+      "iconUrl": "https://cdn.simpleicons.org/typescript",
+      "category": "Languages"
+    },
+    {
+      "name": "Node.js",
+      "iconUrl": "https://cdn.simpleicons.org/nodedotjs",
+      "category": "Backend"
+    },
+    {
+      "name": "Discord.js",
+      "iconUrl": "https://cdn.simpleicons.org/discorddotjs",
+      "category": "Backend"
+    },
+    {
+      "name": "Next.js",
+      "iconUrl": "https://cdn.simpleicons.org/nextdotjs/white",
+      "category": "Frontend"
+    },
+    {
+      "name": "React",
+      "iconUrl": "https://cdn.simpleicons.org/react",
+      "category": "Frontend"
+    },
+    {
+      "name": "Tailwind CSS",
+      "iconUrl": "https://cdn.simpleicons.org/tailwindcss",
+      "category": "Frontend"
+    },
+    {
+      "name": "shadcn/ui",
+      "iconUrl": "https://cdn.simpleicons.org/shadcnui/white",
+      "category": "Frontend"
+    },
+    {
+      "name": "Drizzle ORM",
+      "iconUrl": "https://cdn.simpleicons.org/drizzle",
+      "category": "Backend"
+    },
+    {
+      "name": "PostgreSQL",
+      "iconUrl": "https://cdn.simpleicons.org/postgresql",
+      "category": "Databases"
+    },
+    {
+      "name": "Zod",
+      "iconUrl": "https://cdn.simpleicons.org/zod",
+      "category": "Tools"
+    },
+    {
+      "name": "Docker",
+      "iconUrl": "https://cdn.simpleicons.org/docker",
+      "category": "Tools"
+    },
+    {
+      "name": "GitHub Actions",
+      "iconUrl": "https://cdn.simpleicons.org/githubactions",
+      "category": "Tools"
+    }
+  ],
+  "images": {
+    "cover": "images/cover.webp",
+    "gallery": [
+      "images/screenshot-1.webp",
+      "images/screenshot-2.webp",
+      "images/screenshot-3.webp",
+      "images/screenshot-4.webp"
+    ]
+  }
+}
