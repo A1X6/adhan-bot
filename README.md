@@ -55,7 +55,7 @@ Two Docker images and a Postgres 17. Both take their settings from the environme
 
 In the Discord Developer Portal, add `<your address>/api/auth/callback/discord` under OAuth2 → Redirects.
 
-With `OTEL_EXPORTER_OTLP_ENDPOINT` set, the log lines also go to an OpenTelemetry collector as `adhan-bot` and `adhan-web`: `bot.started`, `prayer.started`, `prayer.sent`, `voice.played`, `message.not_sent`, `voice.not_played`, `times.not_fetched`, `bot.tick_failed`, `bot.start_failed`, `web.started`, `settings.not_saved`, `http.error`.
+With `OTEL_EXPORTER_OTLP_ENDPOINT` set, the log lines also go to an OpenTelemetry collector as `adhan-bot` and `adhan-web`: `bot.started`, `prayer.started`, `prayer.sent`, `voice.played`, `message.not_sent`, `voice.not_played`, `times.not_fetched`, `bot.tick_failed`, `bot.start_failed`, `web.started`, `signin.failed`, `signin.cancelled`, `settings.not_saved`, `http.error`.
 
 ## Thanks
 

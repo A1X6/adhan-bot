@@ -5,6 +5,8 @@ import { users } from '@adhan/db/schema'
 import { database } from './database'
 import { managedServerIds } from './discord'
 import { discordSignIn } from './discord-sign-in'
+import { log } from './log'
+import { createSignInLogger } from './sign-in-log'
 
 declare module 'next-auth' {
   interface Session {
@@ -23,6 +25,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true, // the site runs behind a proxy, and AUTH_URL names its address
   session: { strategy: 'jwt', maxAge: SESSION_SECONDS },
   providers: [discordSignIn()],
+  logger: createSignInLogger(log),
   callbacks: {
     async jwt({ token, account, profile }) {
       if (!account?.access_token) return token
