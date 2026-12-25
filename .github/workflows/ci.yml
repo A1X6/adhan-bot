@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+        env:
+          POSTGRES_USER: adhan
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: adhan
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U adhan" --health-interval 5s --health-retries 10
+    env:
+      ADHAN_TEST_DATABASE_URL: postgres://adhan:test-only@127.0.0.1:5432/adhan
+      NEXT_TELEMETRY_DISABLED: '1'
+      SITE_URL: https://adhan.example.com
+    steps:
+      # Actions are pinned to exact commits; the comment shows the release.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-fund
+      - run: npm audit --omit=dev
+      - run: npm run check
+      - name: The migrations match the tables
+        run: npm run check --workspace=@adhan/db
+      - run: npm run build:web
+      - run: npm run build:bot
