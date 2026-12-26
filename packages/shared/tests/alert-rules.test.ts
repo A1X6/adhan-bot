@@ -9,6 +9,7 @@ const root = fileURLToPath(new URL('../../..', import.meta.url));
 interface AlertRule {
   name: string;
   query_condition: { sql: string };
+  row_template: string;
   destinations: string[];
   tags: string[];
   enabled: boolean;
@@ -43,6 +44,15 @@ test('every alert reads only events that the bot, the website or the host sends'
     const events = [...query_condition.sql.matchAll(/'([a-z]+\.[a-z_]+)'/g)].map((match) => match[1]);
     assert.ok(events.length > 0, name);
     for (const event of events) assert.ok(hostEvents.includes(event) || source.includes(`'${event}'`), `${name}: ${event}`);
+  }
+});
+
+test('the emails have their own Adhan design, and every value they show is one the alert reads', () => {
+  const email = readFileSync(join(root, 'alerts', 'adhan-alert-email.html'), 'utf8');
+  assert.match(email, /Adhan <span/);
+  assert.doesNotMatch(email, /A1X6/);
+  for (const { name, row_template, query_condition } of rules) {
+    for (const [, field] of row_template.matchAll(/\{(\w+)\}/g)) assert.match(query_condition.sql, new RegExp(`\\b${field}\\b`), `${name}: ${field}`);
   }
 });
 

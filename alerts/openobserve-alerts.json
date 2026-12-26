@@ -32,7 +32,7 @@
       "adhan-email-alerts"
     ],
     "context_attributes": {},
-    "row_template": "<tr><td style=\"padding:8px;border-top:1px solid #e5e7eb;\">The Adhan bot or its website stopped or could not start <b>{errors}</b> times in the last 15 minutes: {reason}</td></tr>",
+    "row_template": "<tr><td style=\"padding:8px 0;border-top:1px solid #d3ebdf;\">The Adhan bot or its website stopped or could not start <b>{errors}</b> times in the last 15 minutes: {reason}</td></tr>",
     "row_template_type": "String",
     "description": "The Adhan bot or its website could not start or crashed. Docker starts it again by itself (the bot after 5 minutes); if this mail comes again, read the app's logs in Dokploy, project adhan. bot.start_failed names a missing or wrong setting.",
     "enabled": true,
@@ -80,7 +80,7 @@
       "adhan-email-alerts"
     ],
     "context_attributes": {},
-    "row_template": "<tr><td style=\"padding:8px;border-top:1px solid #e5e7eb;\">The Adhan bot or its website recorded <b>{errors}</b> errors in the last 15 minutes. One of them: {reason}</td></tr>",
+    "row_template": "<tr><td style=\"padding:8px 0;border-top:1px solid #d3ebdf;\">The Adhan bot or its website recorded <b>{errors}</b> errors in the last 15 minutes. One of them: {reason}</td></tr>",
     "row_template_type": "String",
     "description": "At least 3 errors in 15 minutes in the Adhan bot or its website. bot.tick_failed and settings.* mean its Postgres is unreachable; times.not_fetched means the prayer time service does not answer (the bot keeps at least 5 days of times, so nothing is missed yet); signin.failed means people cannot sign in to the dashboard, and its reason is in the log line; http.error means a visitor got an error page.",
     "enabled": true,
@@ -128,7 +128,7 @@
       "adhan-email-alerts"
     ],
     "context_attributes": {},
-    "row_template": "<tr><td style=\"padding:8px;border-top:1px solid #e5e7eb;\">The Adhan bot started no prayer in the last 13 hours</td></tr>",
+    "row_template": "<tr><td style=\"padding:8px 0;border-top:1px solid #d3ebdf;\">The Adhan bot started no prayer in the last 13 hours</td></tr>",
     "row_template_type": "String",
     "description": "The Adhan bot started no prayer in the last 13 hours, longer than any night between two prayers in Egypt. It is stopped, disconnected from Discord, or has no server set up. Look at the app adhan-bot in Dokploy, project adhan.",
     "enabled": true,
@@ -152,7 +152,7 @@
     "query_condition": {
       "type": "sql",
       "conditions": null,
-      "sql": "SELECT app, round(avg(memory_percent)) AS percent, max(memory_used_mb) AS used_mb, max(memory_limit_mb) AS limit_mb, sum(memory_kills) AS kills FROM \"default\" WHERE service_name = 'app-memory' AND event IN ('app.memory', 'app.memory_killed') AND app LIKE 'adhan-%' GROUP BY app HAVING avg(memory_percent) > 90 OR sum(memory_kills) > 0",
+      "sql": "SELECT app, CASE WHEN count(memory_percent) = 0 THEN 'It was stopped before its memory was measured.' ELSE concat('It needs ', CAST(CAST(round(avg(memory_percent)) AS BIGINT) AS VARCHAR), '% of its memory limit (', CAST(CAST(round(avg(memory_used_mb)) AS BIGINT) AS VARCHAR), ' of ', CAST(max(memory_limit_mb) AS VARCHAR), ' MB).') END AS reading, sum(memory_kills) AS kills FROM \"default\" WHERE service_name = 'app-memory' AND event IN ('app.memory', 'app.memory_killed') AND app LIKE 'adhan-%' GROUP BY app HAVING avg(memory_percent) > 90 OR sum(memory_kills) > 0",
       "promql": null,
       "promql_condition": null,
       "aggregation": null,
@@ -176,7 +176,7 @@
       "adhan-email-alerts"
     ],
     "context_attributes": {},
-    "row_template": "<tr><td style=\"padding:8px;border-top:1px solid #e5e7eb;\"><b>{app}</b> needs <b>{percent}%</b> of its memory limit ({used_mb} of {limit_mb} MB). Stopped for using too much in the last 10 minutes: <b>{kills}</b> times</td></tr>",
+    "row_template": "<tr><td style=\"padding:8px 0;border-top:1px solid #d3ebdf;\"><b>{app}</b><br>{reading}<br>Times it was stopped for using too much memory in the last 10 minutes: <b>{kills}</b></td></tr>",
     "row_template_type": "String",
     "description": "The Adhan bot, its website or its database needed over 90% of its memory limit for 10 minutes, or was stopped for using too much. File cache is not counted. In Dokploy, look at the app's Monitoring and logs for what grew. To give it more: Advanced, Resources, Memory Limit, Save, then Reload on General (a database: Deploy).",
     "enabled": true,
