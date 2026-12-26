@@ -57,6 +57,23 @@ In the Discord Developer Portal, add `<your address>/api/auth/callback/discord` 
 
 With `OTEL_EXPORTER_OTLP_ENDPOINT` set, the log lines also go to an OpenTelemetry collector as `adhan-bot` and `adhan-web`: `bot.started`, `prayer.started`, `prayer.sent`, `voice.played`, `message.not_sent`, `voice.not_played`, `times.not_fetched`, `bot.tick_failed`, `bot.start_failed`, `web.started`, `signin.failed`, `signin.cancelled`, `settings.not_saved`, `http.error`.
 
+### Alerts
+
+`alerts/` holds the alert rules and the email design for [OpenObserve](https://openobserve.ai). They read the log lines above.
+
+| Rule | Emails when |
+| --- | --- |
+| `adhan-stopped` | The bot or the website crashed or could not start |
+| `adhan-errors` | At least 3 errors in 15 minutes |
+| `adhan-silent` | No prayer started for 13 hours |
+| `adhan-app-memory` | The bot, the website or the database needs over 90% of its memory limit for 10 minutes, or was stopped for using too much. It reads `app.memory` lines that the host sends for every container, not lines of this bot |
+
+To set them up in OpenObserve, in this order:
+
+1. Alerts → Destination Templates → New template: name `adhan-alert-email`, mode Raw payload, tab Email, title `[{alert_status}] {alert_name}`, body the whole of `alerts/adhan-alert-email.html`.
+2. Alerts → Notification Destinations → New destination → Email: name `adhan-email-alerts`, that template, and the inbox that gets the alerts.
+3. Alerts → Import: `alerts/openobserve-alerts.json`. The Import page never replaces a rule, so delete the old ones first.
+
 ## Thanks
 
 Prayer times and recordings: [AlAdhan](https://aladhan.com). Quran text and translation: [AlQuran Cloud](https://alquran.cloud). Explanation: [Quran.com](https://quran.com).
